@@ -1146,11 +1146,13 @@ a.term{text-decoration:none}a.term:hover{color:var(--fg)}
 .rv3 .go{min-width:0!important;padding-inline:26px}
 .rvn2{width:min(560px,100%);display:grid;gap:8px}.rvn2 div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 20px;border-radius:18px;background:var(--bg2);font-weight:700}.rvn2 span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rvn2 i{font-style:normal;color:var(--ok)}
 .rv .fin .st0{width:min(340px,70vw,calc((100dvh - 480px)*1.6));min-width:180px}
+.rvo{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:18px 24px;border-radius:28px;background:var(--bg2);margin-bottom:18px}.rvo p{margin:0;flex:1 1 240px}.rvo b{display:block;font-size:1.16rem}.rvo small{display:block;font-size:1rem;color:var(--muted);font-weight:600}.rvo div{display:flex;gap:10px;flex:0 1 auto}.rvo .go{min-width:0;padding:12px 22px;font-size:1.04rem;white-space:nowrap}
 /* 上到一半的課 */
 .lt-half{grid-row:1/3;grid-column:2;font-style:normal;font-weight:800;font-size:.86rem;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--w) 24%,var(--bg));white-space:nowrap}
 .finrv{margin:0;font-weight:700;color:var(--muted)}.finrv a{color:var(--accent)}
 @media(max-width:360px){.rvs .tx small{white-space:normal}.rvs .go-i{display:none}.rvs{grid-template-columns:auto minmax(0,1fr)}.hero .advance,.advance{white-space:nowrap;font-size:.94em}}
 @media(max-width:640px){
+ .rvo{padding:16px}.rvo div{flex:1 1 100%}.rvo .go{flex:1;padding-inline:8px}
  .rvs{gap:12px;padding:12px 14px 12px 12px;border-radius:24px;margin-bottom:16px}.rvs .go-i{width:46px;height:46px}.rvn{width:50px;height:50px;font-size:1.3rem}.rvs .tx b{font-size:1.2rem}
  .rvh{grid-template-columns:minmax(0,1fr);border-radius:28px}.rvh .st0{min-height:0;height:150px;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.rvh .tx{padding:14px 20px 20px;justify-items:stretch;text-align:center}
  .rvd{grid-template-columns:repeat(7,minmax(0,1fr))}.rvg{grid-template-columns:12px minmax(0,1fr);gap:8px 12px}.rvg span{grid-column:1/-1}
@@ -25852,6 +25854,9 @@ if(!S.rvInit){const t=dayStr(0);
   RCL.filter(l=>S.rc[l.id]).forEach((l,i)=>{const k='v:'+l.id;if(!S.rv[k])S.rv[k]={s:1,a:null,d:rvAdd(t,Math.floor(i/3)),l:null,n:0}});
   S.rvInit=1;save()}
 
+/* 從舊記錄排進來、還沒考過的。要不要複習，讓使用者自己選一次 */
+const rvOld=()=>S.rvOldOk?[]:Object.keys(S.rv).filter(k=>S.rv[k].a===null&&!S.rv[k].n);
+
 /* ---------- 今天要做哪些 ---------- */
 const rvCap=()=>(S.ui.rvMin||10)*60;
 const rvLog=()=>{const t=dayStr(0);if(!S.rvDay||S.rvDay.d!==t)S.rvDay={d:t,n:0,t:0,x:0};return S.rvDay};
@@ -25891,7 +25896,7 @@ const rvNote=id=>{const t=dayStr(0),late=new Date().getHours()<4,n=rvAll(id).map
 /* ---------- 複習頁 ---------- */
 let rvDaySel=null;
 function viewReview(){
-  const L=rvTodo(), all=Object.keys(S.rv).filter(rvOk), log=rvLog(), A=rvAhead(13), t0=dayStr(0), left=rvDue(t0).length-L.length;
+  const L=rvTodo(), all=Object.keys(S.rv).filter(rvOk), log=rvLog(), old=rvOld(), A=rvAhead(13), t0=dayStr(0), left=rvDue(t0).length-L.length;
   const cnt=RV_DAY.map((_,i)=>all.filter(k=>Math.min(S.rv[k].s,5)===i).length), top=cnt.reduce((a,n,i)=>n?i:a,0);
   const nx=A.find(x=>x.d>t0), wd=wdDue().length, sp=(()=>{try{return dueItems().length}catch{return 0}})();
   const hero=!all.length?`<div class="rvh tint" style="--w:#2F93FF"><div class="st0" data-sc="lv1"></div><div class="tx"><b>先上一課</b><p>學到哪裡，明天就從那裡開始複習。</p><a class="go" href="#l-${nextId()||PATH[0]}">開始上課</a></div></div>`
@@ -25902,6 +25907,7 @@ function viewReview(){
   const rvRow=g=>`<a class="rvg" style="--w:${g.c}" href="${g.h}"><i></i><b>${esc(g.t)}${g.zh?`<small>${esc(g.zh)}</small>`:''}</b><span>${g.P.map(p=>`<em>${esc(p)}</em>`).join('')}</span></a>`;
   const sel=rvDaySel&&rvDaySel>=t0?rvDaySel:(A[0]||{}).d, on=A.find(x=>x.d===sel);
   return `<div class="wrap nar rvp"><div class="tkhead"><div><h1 class="pt">複習</h1><p>快忘記的時候再想一次，記得最久。</p></div></div>
+   ${old.length?`<div class="rvo"><p><b>以前看過的 ${new Set(old.map(k=>rvHome(k).key)).size} 課，也要複習嗎？</b><small>不要的話，就從你接下來學的開始。</small></p><div><button class="go sub" id="rvono">從新的開始</button><button class="go" id="rvoyes">一起複習</button></div></div>`:''}
    ${hero}
    ${L.length&&left?`<p class="rvnote">還有 ${left} 個排到明天。先複習，新課可以慢一點。</p>`:''}
    ${all.length?`<h2 class="rvt">接下來兩週</h2><div class="rvd" role="group" aria-label="接下來兩週">${Array.from({length:14},(_,i)=>{const d=rvAdd(t0,i),x=A.find(y=>y.d===d),n=x?x.L.length:0;return `<button data-rvd="${d}" ${n?'':'disabled'} class="${d===sel?'on':''}" aria-pressed="${d===sel}" aria-label="${rvWhen(d)} ${n} 個"><small>${i?rvWeek(d):'今天'}</small><b>${+d.slice(8)}</b><i class="${n?'':'z'}">${n||''}</i></button>`}).join('')}</div>
@@ -25915,6 +25921,7 @@ function bindReview(){
   v.querySelectorAll('[data-rvd]').forEach(b=>b.onclick=()=>{rvDaySel=b.dataset.rvd;again();v.querySelector(`[data-rvd="${rvDaySel}"]`).focus({preventScroll:true})});
   v.querySelectorAll('[data-rvm]').forEach(b=>b.onclick=()=>{S.ui.rvMin=+b.dataset.rvm;save();Cal.soon();again()});
   const m=v.querySelector('#rvmore');if(m)m.onclick=()=>{rvLog().x+=rvCap();save();location.hash='review-go'};
+  const o=v.querySelector('#rvono');if(o){const pick=no=>{if(no)rvOld().forEach(k=>delete S.rv[k]);S.rvOldOk=1;rvDaySel=null;save();Cal.soon();again();toast(no?'好，從新的開始':'好，一起複習')};o.onclick=()=>pick(true);v.querySelector('#rvoyes').onclick=()=>pick(false)}
   Cal.bind(v,again)}
 
 /* ---------- 一題一題複習 ---------- */
