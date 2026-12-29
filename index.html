@@ -2,35 +2,38 @@
 <meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232F86FF'/%3E%3Ccircle cx='23' cy='30' r='4.500' fill='%23101a3a'/%3E%3Ccircle cx='41' cy='30' r='4.500' fill='%23101a3a'/%3E%3Cpath d='M24 41q8 8 16 0' fill='none' stroke='%23101a3a' stroke-width='3.500' stroke-linecap='round'/%3E%3C/svg%3E"><title>核心意象英文法</title><meta name="claude:search" content="繁體中文的英文自學網站。用小動畫學文法和介系詞，有跟讀練習、12 週 60 課的發音課、閃卡、聽力、短篇故事、英文對話練習，還有會照進度安排的間隔複習和日曆提醒。主角是一顆藍色小球，畫面圓潤、文字很少，手機和電腦都能用。也可以叫英文文法課、英文發音課程、shadowing 跟讀練習。">
 <meta name="description" content="跟小藍看動畫、聽例句、開口跟讀。還可以匯入影音和字幕，逐句錄音、對照回聽。">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#0D1020">
+<script>/* 先決定亮色或暗色，再畫畫面，才不會閃一下 */
+(function(r){var t="";window.HOSTTHEME=r.dataset.theme||"";try{t=JSON.parse(localStorage.getItem("coreimg-v1")).ui.theme||""}catch(e){}r.dataset.theme=t||window.HOSTTHEME||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;800;900&display=swap">
 <style>
 /* 外觀：明亮、圓潤、一個角色（小藍）。每一章有自己的顏色 --w，舞台底色由它調出來。 */
 :root{
-  --bg:#FFFFFF;--bg2:#F4F5F9;--card:#FFFFFF;--fg:#1B1F33;--muted:#626A83;--line:#E4E7F0;--soft:#F1F3FA;
-  --accent:#1F6FEB;--ink:#1F6FEB;--paper:#fff;--red:#D93A34;--ok:#178A4C;--okbg:#E3F7EA;--nobg:#FFE9E7;--hl:rgba(255,203,46,.42);--hlf:#FFE58A;
-  --w:#2F93FF;--glass:rgba(255,255,255,.78);--shadow:0 1px 2px rgba(24,32,70,.05),0 10px 30px rgba(24,32,70,.08);--shadow2:0 18px 60px rgba(24,32,70,.16);
+  --bg:#E3E1DB;--bg2:#EFEDE7;--card:#F4F2EC;--fg:#24283A;--muted:#555B70;--line:#CECBC2;--soft:#D8D5CD;
+  --accent:#1B5FC9;--ink:#1B5FC9;--paper:#F4F2EC;--red:#B3261F;--ok:#0F6A37;--okbg:#CDE8D5;--nobg:#F6D8D3;--hl:rgba(255,190,30,.45);--hlf:#F6D77A;
+  --w:#2F93FF;--glass:rgba(240,238,232,.82);--shadow:0 1px 2px rgba(60,54,36,.07),0 10px 30px rgba(60,54,36,.10);--shadow2:0 18px 60px rgba(60,54,36,.18);
   --ff:"Chiron GoRound TC","SF Pro Rounded","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--display:var(--ff);--body:var(--ff);--en:var(--ff);
-  --sg-a:#DDEBFF;--sg-b:#C6DCFB;--sg-gl:.8;--sg-ink:#1D2136;--sg-card:#fff;--sg-rail:rgba(29,33,54,.14);
+  --sg-a:#CFDDEE;--sg-b:#B5CAE6;--sg-gl:.32;--sg-ink:#1D2136;--sg-card:#F6F4EE;--sg-to:#10142A;--sg-lift:24%;--sg-rail:rgba(29,33,54,.16);
   --r:26px;--fz:17px;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0D1020;--bg2:#141830;--card:#1A1F38;--fg:#F1F3FC;--muted:#A3ABC6;--line:#2B3152;--soft:#20264433;--soft:#222846;
   --accent:#7DB2FF;--ink:#7DB2FF;--paper:#0D1020;--red:#FF8A82;--ok:#5EDB93;--okbg:#17382A;--nobg:#43211F;--hl:rgba(255,203,46,.3);--hlf:#5E4C12;
   --glass:rgba(24,29,54,.78);--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.28);--shadow2:0 18px 60px rgba(0,0,0,.5);
-  --sg-a:#1B2540;--sg-b:#141C33;--sg-gl:.12;--sg-ink:#F2F5FF;--sg-card:#34406A;--sg-lift:38%;--sg-rail:rgba(255,255,255,.16);color-scheme:dark}}
+  --sg-a:#1B2540;--sg-b:#141C33;--sg-gl:.12;--sg-ink:#F2F5FF;--sg-card:#34406A;--sg-to:#fff;--sg-lift:38%;--sg-rail:rgba(255,255,255,.16);color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0D1020;--bg2:#141830;--card:#1A1F38;--fg:#F1F3FC;--muted:#A3ABC6;--line:#2B3152;--soft:#222846;
   --accent:#7DB2FF;--ink:#7DB2FF;--paper:#0D1020;--red:#FF8A82;--ok:#5EDB93;--okbg:#17382A;--nobg:#43211F;--hl:rgba(255,203,46,.3);--hlf:#5E4C12;
   --glass:rgba(24,29,54,.78);--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.28);--shadow2:0 18px 60px rgba(0,0,0,.5);
-  --sg-a:#1B2540;--sg-b:#141C33;--sg-gl:.12;--sg-ink:#F2F5FF;--sg-card:#34406A;--sg-lift:38%;--sg-rail:rgba(255,255,255,.16);color-scheme:dark}
+  --sg-a:#1B2540;--sg-b:#141C33;--sg-gl:.12;--sg-ink:#F2F5FF;--sg-card:#34406A;--sg-to:#fff;--sg-lift:38%;--sg-rail:rgba(255,255,255,.16);color-scheme:dark}
 @supports (color:color-mix(in srgb,red,blue)){
-  .tint{--sg-a:color-mix(in srgb,var(--w) 17%,#fff);--sg-b:color-mix(in srgb,var(--w) 32%,#fff)}
+  .tint{--sg-a:color-mix(in srgb,var(--w) 20%,#E4E1D9);--sg-b:color-mix(in srgb,var(--w) 36%,#DCD9D1)}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tint{--sg-a:color-mix(in srgb,var(--w) 13%,#1D2650);--sg-b:color-mix(in srgb,var(--w) 9%,#131A38)}}
   :root[data-theme="dark"] .tint{--sg-a:color-mix(in srgb,var(--w) 13%,#1D2650);--sg-b:color-mix(in srgb,var(--w) 9%,#131A38)}
 }
 *{box-sizing:border-box}
-html{font-size:var(--fz);-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html{scrollbar-color:color-mix(in srgb,var(--fg) 34%,var(--bg)) var(--bg);font-size:var(--fz);-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 html[data-size="2"]{--fz:20px}html[data-size="3"]{--fz:23px}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ff);font-weight:500;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
@@ -208,7 +211,7 @@ body.focus main{padding:0}
 .app:hover .bx{transform:scale(1.07) rotate(-2deg)}.app:active .bx{transform:scale(.95)}
 .app svg{width:78px;height:78px;overflow:visible}
 .app small{color:var(--muted);font-weight:600;font-size:.88rem;margin-top:-6px;line-height:1.4}
-.app .n{position:absolute;top:-7px;right:-7px;min-width:28px;height:28px;border-radius:99px;background:#E5352E;color:#fff;font-size:.84rem;font-weight:800;display:grid;place-items:center;padding:0 7px}
+.app .n{position:absolute;top:-7px;right:-7px;min-width:28px;height:28px;border-radius:99px;background:#D12B25;color:#fff;font-size:.84rem;font-weight:800;display:grid;place-items:center;padding:0 7px}
 .pt{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:900;margin-bottom:26px}
 
 /* 我 */
@@ -267,7 +270,7 @@ a.pk:hover{transform:translateY(-3px)}.pk b{font-size:1.1rem;line-height:1.35}.p
 .sp-t{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.sp-t .en{font-size:1.5rem;font-weight:800}.sp-cue{font-size:1.3rem;font-weight:800;line-height:1.5;margin:6px 0 12px}
 .df{font-size:1.15rem;line-height:1.8;margin-top:10px}.df-miss{color:var(--red);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.df-extra{color:var(--muted);text-decoration:line-through}
 .od-line{min-height:62px;border:2px dashed var(--line);border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.od-pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;min-height:46px}.od-w{border:0;background:var(--card);color:var(--fg);border-radius:14px;padding:9px 15px;font-size:1.05rem;font-weight:700;min-height:44px}.od-w.on{background:var(--sg-b);color:var(--sg-ink)}
-.fq{flex:none;font-size:.76rem;line-height:1;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap;align-self:center;margin-left:auto}.fq1{color:var(--ok)}.fq2{color:var(--accent)}.sp-t .fq{margin-left:0}
+.fq{flex:none;font-size:.76rem;line-height:1;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap;align-self:center;margin-left:auto}.fq1{color:var(--ok)}.fq2{color:color-mix(in srgb,var(--accent) 78%,var(--fg))}.sp-t .fq{margin-left:0}
 .st-para{margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid var(--line)}.st-p{font-size:1.18rem;line-height:2.2;margin:0;max-width:44em}
 .st-b{font:inherit;line-height:1.3;border:0;border-radius:12px;padding:3px 12px;margin:0 2px;background:var(--soft);color:var(--accent);white-space:nowrap;font-weight:700}.st-b.cur{background:var(--hlf);color:var(--fg)}.st-b.ok,.st-b.no{background:var(--okbg);color:var(--ok)}.st-b.no{background:var(--nobg);color:var(--red)}
 .st-panel{margin-top:14px;border-radius:24px;padding:16px 20px;background:var(--bg2)}.st-zh{margin-top:12px;color:var(--muted);line-height:1.8}.st-words{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;color:var(--fg)}
@@ -332,8 +335,8 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 .homeheading,.studio header,.echoFoot,.decktop{display:flex;justify-content:space-between;gap:16px;align-items:center}
 .homeheading{margin:16px 0 22px}
 .homeheading h1,.studio header h1{font-size:clamp(1.6rem,3.4vw,2.45rem);letter-spacing:-.03em}
-.homeheading button,.homeheading>span{color:var(--muted);font-size:.95rem;font-weight:700}
-.homeheading button{min-height:46px;border:0;background:transparent;cursor:pointer;padding:4px}
+.homeheading #tourb,.homeheading>span{color:var(--muted);font-size:.95rem;font-weight:700}
+.homeheading #tourb{min-height:46px;border:0;background:transparent;cursor:pointer;padding:4px}
 .homelead{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .homelead>a,.deck{position:relative;overflow:hidden;isolation:isolate;border-radius:28px}
 .homelead>a{display:flex;flex-direction:column;text-decoration:none;transition:box-shadow .22s,transform .22s}
@@ -1073,6 +1076,7 @@ a.term{text-decoration:none}a.term:hover{color:var(--fg)}
 .tni{width:min(100%,118px);display:block}
 .tnc>span{max-width:100%;font-size:1.04rem;font-weight:800;line-height:1.22;text-align:center}
 .tnc i,.tnc em{font-style:normal}.tnc i{color:color-mix(in srgb,var(--c) 58%,var(--fg))}.tnc em{color:color-mix(in srgb,var(--c) 58%,var(--fg));display:inline-block}.tnc em.g{color:color-mix(in srgb,#F08422 47%,var(--fg))}
+:root[data-theme="light"] .tnc i,:root[data-theme="light"] .tnc em{color:color-mix(in srgb,var(--c) 36%,var(--fg))}:root[data-theme="light"] .tnc em.g{color:color-mix(in srgb,#E06A00 36%,var(--fg))}
 .tnc .tick{position:absolute;top:7px;right:7px;width:20px;height:20px;text-decoration:none}.tnc .tick svg{width:12px;height:12px}
 .tnk{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;font-size:.92rem;color:var(--muted)}.tnk{gap:10px 20px}.tnk span{display:inline-flex;align-items:center;gap:4px}.tnk i{width:14px;height:16px;border-radius:5px;background:color-mix(in srgb,#2F93FF 50%,var(--bg))}.tnk i:nth-child(1){background:color-mix(in srgb,#C98246 55%,var(--bg))}.tnk i:nth-child(3){background:color-mix(in srgb,#3DB463 55%,var(--bg));margin-right:5px}.tnk i.rare{width:28px;background:none;border:2px dashed color-mix(in srgb,var(--fg) 45%,var(--bg));margin-right:5px}
 .tnv{position:sticky;top:86px;min-width:0}.tnv .st0{cursor:pointer}
@@ -1161,6 +1165,41 @@ a.term{text-decoration:none}a.term:hover{color:var(--fg)}
  .rv3{gap:8px}.rv3 .go{padding-inline:8px;font-size:1.02rem;white-space:nowrap}}
 @media(max-height:700px){.rv .sayb .st0{display:none}.rvear .ic{width:72px;height:72px}.rvear{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.rvs5 span,.rvs5 u,.rvn,.rvear .on{animation:none}}:root[data-motion=off] :is(.rvs5 span,.rvs5 u,.rvn,.rvear .on){animation:none}
+
+/* 白天／晚上的開關 */
+/* 漸層本身不能慢慢變，所以讓組成漸層的每個顏色去變 */
+@property --tgr{syntax:'<angle>';inherits:true;initial-value:180deg}
+@property --tgc{syntax:'<color>';inherits:true;initial-value:#8E9BFF}
+@property --k1{syntax:'<color>';inherits:false;initial-value:#050814}
+@property --k2{syntax:'<color>';inherits:false;initial-value:#0B1024}
+@property --k3{syntax:'<color>';inherits:false;initial-value:#4a55a0}
+.tgl{position:relative;flex:none;width:76px;height:44px;padding:0;border:0;border-radius:16px;cursor:pointer;isolation:isolate;--k1:#050814;--k2:#0B1024;background:linear-gradient(var(--k1),var(--k2));box-shadow:inset 0 3px 7px #000a,inset 0 0 0 1px #ffffff12,0 1px 0 #ffffff1c;transition:--k1 .5s,--k2 .5s,box-shadow .5s}
+.tgl i{position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:13px;--tgr:180deg;--tgc:#8E9BFF;--k1:#59618c;--k2:#2c3357;--k3:#4a55a0;background:linear-gradient(var(--k1),var(--k2) 56%,var(--k3));box-shadow:inset 0 1px 0 #ffffff59,inset 0 -5px 9px -3px #97a4ffb3,0 3px 6px #0008,0 4px 16px -1px #6f7dff8c;transition:transform .55s cubic-bezier(.55,.05,.2,1),--tgr .62s ease-in-out,--tgc .5s,--k1 .5s,--k2 .5s,--k3 .5s,box-shadow .5s}
+/* 繞著方塊走的那道光：晚上在下面，白天在上面 */
+.tgl i:before{content:"";position:absolute;inset:-2.5px;border-radius:15.5px;padding:2px;background:conic-gradient(from calc(var(--tgr) - 72deg),#0000 0,var(--tgc) 48deg,#fff 72deg,var(--tgc) 96deg,#0000 144deg);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);filter:drop-shadow(0 0 3px var(--tgc))}
+.tgl canvas{position:absolute;left:4.5px;top:4.5px;width:27px;height:27px}
+.tgl:hover i{filter:brightness(1.1)}.tgl:active i{transform:scaleX(1.08) scaleY(.94)}
+:root[data-theme="light"] .tgl{--k1:#C9C6BD;--k2:#D6D3CB;box-shadow:inset 0 3px 6px #54503f4d,inset 0 0 0 1px #54503f1f,0 1px 0 #ffffffb3}
+:root[data-theme="light"] .tgl i{transform:translateX(32px);--tgr:360deg;--tgc:#FFB21F;--k1:#FFE3A3;--k2:#FBF6EA;--k3:#F1ECE0;box-shadow:inset 0 1px 0 #fff,inset 0 6px 9px -4px #ffc34dcc,0 3px 6px #54503f59,0 -3px 16px #ffb12b80}
+:root[data-theme="light"] .tgl:active i{transform:translateX(32px) scaleX(1.08) scaleY(.94)}
+/* 換顏色時整頁慢慢淡過去；開關自己動，不疊影子 */
+.theming .tgl{view-transition-name:tgl}
+.theming::view-transition-old(root),.theming::view-transition-new(root){animation-duration:.45s}
+.theming::view-transition-old(tgl){display:none}.theming::view-transition-new(tgl){animation:none}
+@media(forced-colors:active){.tgl{border:1px solid ButtonText}.tgl i{border:1px solid ButtonText}}
+/* 漂浮：平常是一顆小方塊；滑動時縮到旁邊；點一下才展開成開關 */
+.fab{position:fixed;z-index:45;left:0;top:0;width:44px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;translate:var(--x,0) var(--y,0);transition:--k1 .5s,--k2 .5s,box-shadow .3s,width .34s cubic-bezier(.3,.9,.3,1),translate .34s cubic-bezier(.3,.9,.3,1),scale .3s cubic-bezier(.3,.9,.3,1),opacity .3s,background-size .3s}
+.fab:not(.open){background:none;box-shadow:none}
+.fab i{transition:transform .55s cubic-bezier(.55,.05,.2,1),--tgr .62s ease-in-out,--tgc .5s,--k1 .5s,--k2 .5s,--k3 .5s,box-shadow .5s}
+.fab.open{width:76px}
+:root[data-theme] .fab:not(.open) i{transform:none;transition-duration:.34s;transition-timing-function:cubic-bezier(.3,.9,.3,1)}
+:root[data-theme] .fab:not(.open):active i{transform:scale(.92)}
+/* 縮小：18 像素，剛好放進手機兩邊的留白 */
+.fab.mini{scale:.5;opacity:.72}
+.fab:after{content:"";position:absolute;inset:-2px}.fab.mini:after{inset:-22px -18px}
+.fab.drag{transition:--k1 .5s,scale .2s;scale:1.12;opacity:1;cursor:grabbing}
+.fab:focus-visible{outline-offset:4px;border-radius:16px}
+@media print{.fab{display:none}}
 
 </style>
 
@@ -17092,7 +17131,7 @@ function defs(){
   for(const [k,[a,b,c]] of Object.entries(COL)){
     h+=`<radialGradient id="b-${k}" cx=".36" cy=".26" r=".86"><stop offset="0" stop-color="${a}"/><stop offset=".46" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
     h+=`<linearGradient id="v-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".42" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
-    h+=`<linearGradient id="t-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b}" style="stop-color:color-mix(in srgb,#fff var(--sg-lift,0%),${b})"/><stop offset="1" stop-color="${c}" style="stop-color:color-mix(in srgb,#fff var(--sg-lift,0%),${c})"/></linearGradient>`;
+    h+=`<linearGradient id="t-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b}" style="stop-color:color-mix(in srgb,var(--sg-to,#fff) var(--sg-lift,0%),${b})"/><stop offset="1" stop-color="${c}" style="stop-color:color-mix(in srgb,var(--sg-to,#fff) var(--sg-lift,0%),${c})"/></linearGradient>`;
     h+=`<linearGradient id="s-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
   }
   h+=`<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
@@ -23569,6 +23608,33 @@ const practice={
  ]
 }
 ;
+/* 白天／晚上的開關。月亮散成小點，方塊滑過去，拼成太陽。
+   dayNight({get,set,still})：get 回目前是 'dark' 還是 'light'；set 換顏色；still 為真時不做動畫。 */
+const dayNight=(()=>{
+  const N=15;
+  const cells=f=>{const o=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const a=f(x,y);if(a)o.push([x,y,a])}return o};
+  const d=(x,y,a,b)=>Math.hypot(x-a,y-b);
+  /* 月亮：大圓挖掉右上角，暗的那面留淡淡的點，旁邊三顆星 */
+  const MOON=cells((x,y)=>{if(x===11&&y===1||x===13&&y===4||x===9&&y===3)return .9;const m=d(x,y,6,8)<5.4;return m?(d(x,y,8.9,5.7)>=4.4?1:.2):0});
+  /* 太陽：中間圓，八道光 */
+  const SUN=cells((x,y)=>{const a=Math.abs(x-7),b=Math.abs(y-7);return d(x,y,7,7)<3.4||(a===0&&b>=5&&b<=6)||(b===0&&a>=5&&a<=6)||(a===b&&a>=4&&a<=5)?1:0});
+  const n=Math.max(MOON.length,SUN.length),rnd=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
+  /* 每一顆小點從月亮的位置飛到太陽的位置；多出來的點淡掉 */
+  const P=[...Array(n)].map((_,i)=>{const A=MOON[i%MOON.length],j=i<SUN.length?i:Math.floor(rnd(i,5)*SUN.length),Z=SUN[j];
+    return {ax:A[0],ay:A[1],aa:i<MOON.length?A[2]:0,bx:Z[0],by:Z[1],ba:i<SUN.length?Z[2]:0,an:rnd(i,1)*6.283,far:1.2+rnd(i,2)*3.4,lag:rnd(i,3)*.28}});
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t;
+  function draw(cv,t){const css=27,dpr=Math.min(3,devicePixelRatio||1),w=Math.round(css*dpr);if(cv.width!==w)cv.width=cv.height=w;const c=cv.getContext('2d'),u=w/N;c.clearRect(0,0,w,w);
+    for(const p of P){const k=ease(Math.max(0,Math.min(1,(t-p.lag*Math.min(1,t*4))/(1-p.lag)))),q=t<=0?0:t>=1?1:k,s=Math.sin(Math.PI*q)*p.far,x=mix(p.ax,p.bx,q)+Math.cos(p.an)*s,y=mix(p.ay,p.by,q)+Math.sin(p.an)*s,a=mix(p.aa,p.ba,q);if(a<.02)continue;
+      c.globalAlpha=a;c.fillStyle=`rgb(${mix(255,201,q)|0},${mix(244,104,q)|0},${mix(214,8,q)|0})`;const z=u*.8;c.fillRect(x*u+(u-z)/2,y*u+(u-z)/2,z,z)}}
+  const all=new Set();
+  function sync(o,move){all.forEach(T=>T.to(o.get()==='light'?1:0,move&&!o.still()))}
+  function make(o,cls){const el=document.createElement('button');el.type='button';el.className='tgl '+(cls||'');el.innerHTML='<i><canvas aria-hidden="true"></canvas></i>';
+    const cv=el.querySelector('canvas'),T={el,t:o.get()==='light'?1:0,raf:0,to(g,move){el.dataset.now=g?'亮色':'暗色';el.dispatchEvent(new Event('named'));cancelAnimationFrame(T.raf);
+      if(!move){T.t=g;draw(cv,g);return}const from=T.t;let t0=0;const f=now=>{t0=t0||now;const k=Math.min(1,(now-t0)/620);T.t=mix(from,g,k);draw(cv,T.t);if(k<1)T.raf=requestAnimationFrame(f)};T.raf=requestAnimationFrame(f)}};
+    all.add(T);T.to(T.t,false);el.flip=()=>o.set(o.get()==='dark'?'light':'dark');return el}
+  return {make,sync};
+})();
+
 /* ---------- 簡單版：章、課、導覽、練習桌面、設定 ---------- */
 const EZ=window.EZ||{};
 const WORLDS=[
@@ -23610,9 +23676,19 @@ const slow=()=>S.ui.slow?.72:.92;
 
 /* 套用設定 */
 function applyUI(){const r=document.documentElement;r.dataset.size=S.ui.size||'1';
-  if(S.ui.theme)r.dataset.theme=S.ui.theme;else if(r.dataset.mine){delete r.dataset.theme}
-  if(S.ui.theme)r.dataset.mine='1';else delete r.dataset.mine;
-  if(S.ui.motion==='off')r.dataset.motion='off';else delete r.dataset.motion}
+  if(S.ui.motion==='off')r.dataset.motion='off';else delete r.dataset.motion;
+  Look.paint()}
+/* 亮色和暗色：自己選的優先，再來是外面的網頁（claude.ai）給的，最後看電腦的設定 */
+const Look=(()=>{const r=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)');let host=window.HOSTTHEME||'';
+  const get=()=>S.ui.theme||host||(sys.matches?'dark':'light');
+  const o={get,still:()=>Stage.still(),set:t=>{S.ui.theme=t;save();
+    const go=()=>{paint(true);document.querySelectorAll('[data-ui="theme"]').forEach(b=>{const on=b.dataset.v===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})};
+    if(!document.startViewTransition||Stage.still()||document.hidden)return go();
+    r.classList.add('theming');const vt=document.startViewTransition(go);vt.ready.catch(()=>{});vt.finished.catch(()=>{}).then(()=>{if(cur===vt)r.classList.remove('theming')});cur=vt}};
+  let cur=null;const watch=new MutationObserver(()=>{host=r.dataset.theme||'';paint()});
+  function paint(move){const t=get();if(r.dataset.theme!==t)r.dataset.theme=t;watch.takeRecords();const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=getComputedStyle(r).getPropertyValue('--bg').trim();dayNight.sync(o,move)}
+  watch.observe(r,{attributes:true,attributeFilter:['data-theme']});sys.addEventListener('change',()=>paint());
+  return {paint,btn:dayNight.make(o,'fab')}})();
 
 /* 專用的小場景 */
 const SC={
@@ -23826,7 +23902,7 @@ function viewMe(){
    <a class="rw echoTotal" href="#review"><span>複習</span><b>${rvTodo().length?`今天 ${rvTodo().length} 個`:'今天沒有'}</b></a><a class="rw echoTotal" href="#shadow"><span>跟讀挑戰</span><b>錄了 ${S.echoCount||0} 次</b></a><a class="rw echoTotal" href="#rachel"><span>發音課</span><b>${rcCount()} / ${RCL.length} 課</b></a><a class="rw echoTotal" href="#words"><span>我的單字</span><b>${wdAll().length} 個</b></a><h2 style="font-size:1.6rem;margin:44px 0 16px">進度</h2><div class="grp">${WORLDS.map(w=>{const d=w.L.filter(i=>S.read[i]).length;return `<a class="rw" style="--w:${w.c}" href="#w-${w.id}"><span>${w.t}</span><div class="wbar"><i style="width:${w.L.length?d/w.L.length*100:0}%"></i></div><small style="min-width:3em;text-align:right">${d}/${w.L.length}</small></a>`}).join('')}</div>
    <h2 style="font-size:1.6rem;margin:44px 0 16px">設定</h2><div class="grp">
     <div class="rw"><span>字的大小</span>${seg('size',u.size||'1',[['1','小'],['2','中'],['3','大']])}</div>
-    <div class="rw"><span>顏色</span>${seg('theme',u.theme||'',[['','自動'],['light','亮'],['dark','暗']])}</div>
+    <div class="rw"><span>顏色</span>${seg('theme',u.theme||'',[['','跟電腦一樣'],['light','亮'],['dark','暗']])}</div>
     <label class="rw"><span>動畫自動播放</span><input type="checkbox" class="sw" id="s-mo" ${u.motion==='off'?'':'checked'}></label>
     <label class="rw"><span>慢慢唸</span><input type="checkbox" class="sw" id="s-sl" ${u.slow?'checked':''}></label>
     <label class="rw"><span>顯示考試工具<small>多益、雅思、半年計畫</small></span><input type="checkbox" class="sw" id="s-ex" ${S.goal==='exam'?'checked':''}></label></div>
@@ -26103,6 +26179,54 @@ const Cal=(()=>{
     hook()}
   return {box,bind,soon,now,want,diff,ics,gLink,ready,sync,get kind(){return kind},get busy(){return busy},get err(){return err}}})();
 
+/* 漂浮的亮暗按鈕。
+   平常：右下角一顆小方塊。頁面在滑動，或底下剛好有字、有按鈕：縮小，靠到最旁邊。
+   點一下：展開。再點：換顏色。按住可以拖到別的地方，會記住。 */
+const Float=(()=>{
+  const el=Look.btn,B=44,W=76,gap=14;let open=false,moving=false,drag=null,shut=0,rest=0,skip=false;
+  const pos=()=>{const p=S.ui.fab;return p&&/^[lr]$/.test(p.s)&&p.y>=0&&p.y<=1?p:{s:'r',y:1}};
+  /* 上下能放的範圍：不蓋到導覽列，也不蓋到上課頁的「下一步」 */
+  function range(side){let top=12,bot=innerHeight-16;const n=document.querySelector('.nav'),r=n&&n.getClientRects().length?n.getBoundingClientRect():null;
+    if(r&&r.height){if(r.top>innerHeight/2)bot=Math.min(bot,r.top-12);else top=r.bottom+12}
+    document.querySelectorAll('.les-foot').forEach(f=>{const q=f.getBoundingClientRect();if(q.height&&q.bottom>innerHeight-4)bot=Math.min(bot,q.top-6)});
+    if(framed&&side==='r'&&bot>innerHeight-76)bot=innerHeight-76; /* claude.ai 右下角有自己的按鈕 */
+    return [top,Math.max(top,bot-B)]}
+  /* 這個位置底下有沒有字、圖或按鈕 */
+  function busy(x,y,z){const q={left:x-3,top:y-3,right:x+z+3,bottom:y+z+3},hit=r=>r.width&&r.height&&r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top,seen=new Set();
+    for(const a of [-2,z/2,z+2])for(const b of [-2,z/2,z+2])for(const e of document.elementsFromPoint(Math.max(0,Math.min(innerWidth-1,x+a)),Math.max(0,Math.min(innerHeight-1,y+b)))){if(e===el||el.contains(e)||seen.has(e))continue;seen.add(e);
+      if(e.closest('a,button,input,select,textarea,label,summary,video,iframe,svg,[role="button"]'))return true;
+      for(const n of e.childNodes)if(n.nodeType===3&&n.data.trim()){const g=document.createRange();g.selectNodeContents(n);if([...g.getClientRects()].some(hit))return true}}
+    return false}
+  function place(){if(drag)return;const p=pos(),[t,b]=range(p.s),y0=Math.round(t+(b-t)*p.y),w=document.documentElement.clientWidth,edge=p.s==='r'?w-B-gap:gap;
+    const mini=!open&&(moving||busy(edge,y0,B));let y=y0;
+    /* 縮小了還是壓到東西：在附近往上、往下找空位 */
+    if(mini&&!moving){const mx=p.s==='r'?w-19:1,free=v=>v>=t&&v<=b&&!busy(mx,v+13,18);if(!free(y0))for(let d=12;d<=240;d+=12){if(free(y0-d)){y=y0-d;break}if(free(y0+d)){y=y0+d;break}}}else if(moving&&el.classList.contains('mini'))y=parseFloat(el.style.getPropertyValue('--y'))||y0;
+    const x=open?(p.s==='r'?w-W-gap:gap):mini?(p.s==='r'?w-B+12:-12):edge;
+    el.classList.toggle('open',open);el.classList.toggle('mini',mini);el.style.setProperty('--x',x+'px');el.style.setProperty('--y',y+'px')}
+  function name(){const now=el.dataset.now,to=now==='亮色'?'暗色':'亮色';if(open){el.setAttribute('role','switch');el.setAttribute('aria-checked',String(now==='暗色'));el.setAttribute('aria-label','暗色');el.removeAttribute('aria-expanded');el.title='換成'+to}
+    else{el.removeAttribute('role');el.removeAttribute('aria-checked');el.setAttribute('aria-expanded','false');el.setAttribute('aria-label','畫面顏色，現在是'+now);el.title='換'+to+'（可以拖到別的地方）'}}
+  function set(v){open=v;clearTimeout(shut);if(v)shut=setTimeout(()=>set(false),3200);name();place()}
+  const settle=(ms=220)=>{clearTimeout(rest);rest=setTimeout(()=>{moving=false;place()},ms)};
+  el.addEventListener('named',name);
+  el.addEventListener('click',e=>{if(skip){skip=false;e.preventDefault();return}if(!open)return set(true);el.flip();set(true)});
+  /* 拖曳：移動超過 6 像素才算拖，放開後靠到近的那一邊 */
+  el.addEventListener('pointerdown',e=>{if(e.button)return;skip=false;const r=el.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,on:false};
+    const move=m=>{if(m.pointerId!==drag.id)return;if(!drag.on){if(Math.hypot(m.clientX-drag.x,m.clientY-drag.y)<6)return;drag.on=true;open=false;clearTimeout(shut);el.classList.remove('open','mini');el.classList.add('drag');try{el.setPointerCapture(drag.id)}catch{}}
+      const [t,b]=range('l');el.style.setProperty('--x',Math.max(2,Math.min(innerWidth-B-2,m.clientX-B/2))+'px');el.style.setProperty('--y',Math.max(t,Math.min(b,m.clientY-B/2))+'px')};
+    const up=m=>{if(m.pointerId!==drag.id)return;removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);const was=drag.on;drag=null;el.classList.remove('drag');
+      if(was){skip=true;setTimeout(()=>skip=false,60);const s=m.clientX<innerWidth/2?'l':'r',[t,b]=range(s);S.ui.fab={s,y:b>t?+Math.max(0,Math.min(1,(m.clientY-B/2-t)/(b-t))).toFixed(3):1};save();name()}
+      place();if(document.activeElement===el&&!el.matches(':focus-visible'))el.blur()};
+    addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+  el.addEventListener('dragstart',e=>e.preventDefault());
+  addEventListener('pointerdown',e=>{if(open&&!el.contains(e.target))set(false)},true);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&open){e.stopPropagation();set(false)}},true);
+  /* 滑動頁面：先縮小，停下來再看要不要變回來 */
+  addEventListener('scroll',e=>{if(e.target!==document&&!(e.target.clientHeight>innerHeight*.5))return;if(!moving||open){moving=true;open=false;clearTimeout(shut);name();place()}settle()},{capture:true,passive:true});
+  addEventListener('resize',()=>{place();settle()});
+  /* 換頁、換題之後，底下的東西不一樣了，重新看一次 */
+  let queued=0;new MutationObserver(()=>{if(!queued)queued=requestAnimationFrame(()=>{queued=0;place()});settle(420)}).observe(document.getElementById('view'),{childList:true,subtree:true});
+  document.body.append(el);name();place();return {place}})();
+
 function route(){
   if(closeStudio)closeStudio();
   if(leaveView)leaveView();
@@ -26160,7 +26284,7 @@ function route(){
 let lastHash=location.hash;
 /* 別的分頁學了新的：這裡的首頁和複習頁跟著更新 */
 {let t=0,late=false;const redo=()=>{if(document.hidden){late=true;return}late=false;if(/^#?(home|review|me|practice|w-\d+)?$/.test(location.hash)&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!document.querySelector('.tour'))route()};
-window.addEventListener('storage',e=>{if(e.key===KEY&&pull()){clearTimeout(t);t=setTimeout(redo,500)}});
+window.addEventListener('storage',e=>{if(e.key===KEY&&pull()){applyUI();clearTimeout(t);t=setTimeout(redo,500)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(pull()||late))redo()})}
 window.addEventListener('hashchange',()=>{const changed=location.hash!==lastHash;lastHash=location.hash;if(changed&&ls)ls=null;swap(()=>{route();if(changed){window.scrollTo(0,0);if(document.activeElement===document.body)document.getElementById('view').focus({preventScroll:true})}})});
 /* 鍵盤：→ 或 Enter 下一步、← 上一步、1–4 選答案、Esc 離開 */
