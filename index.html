@@ -155,6 +155,9 @@ body.focus main{padding:0}
 .hr.on{background:var(--sg-b);color:var(--sg-ink)}.hr.on .z{color:inherit;opacity:.75}.hr.on .e em{color:inherit}
 .hr.on .sp{animation:beat .5s ease-in-out infinite alternate}@keyframes beat{to{transform:scale(1.1)}}
 .hr.heard .sp{color:var(--ok)}
+/* 按了，聲音還在路上：轉圈圈。出聲就變回跳動 */
+.hr .sp{position:relative}:root[data-snd="wait"] .hr.on .sp{animation:none}:root[data-snd="wait"] .hr.on .sp:after{content:'';position:absolute;inset:0;border-radius:50%;border:4px solid color-mix(in srgb,var(--accent) 25%,transparent);border-top-color:var(--accent);animation:sndw .8s linear infinite}@keyframes sndw{to{transform:rotate(1turn)}}
+:root[data-snd="wait"] :is(button.saying:not(.hr),#rvp.on,[data-say].on){opacity:.55}
 .mini-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .cp{border:0;background:var(--soft);border-radius:99px;padding:9px 18px;font-weight:700;font-size:.96rem;min-height:44px;color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .cp.on{background:var(--fg);color:var(--bg)}
@@ -22627,7 +22630,9 @@ PACKS.forEach(p=>{packById[p.id]=p;p.items.forEach((it,i)=>{it.id=p.id+':'+i})})
 const KIND={word:'單字',collocation:'搭配詞',phrasal:'片語動詞',structure:'句型',frame:'口說框架',linker:'連接語'};
 const FREQ=B.freq||{}; const FQ={1:['核心 1000','最常用的 1000 字以內'],2:['常用 2000','第 1001–2000 常用字'],3:['常用 2800','第 2001–2800 常用字'],4:['學術字彙','學術文章常見，IELTS 閱讀與寫作會用到'],5:['字表外','不在 2800 常用字與學術字表內；多半較進階，也可能是口語字']};
 const fqTag=it=>{const b=FREQ[it.id];return b?`<span class="fq fq${b}" title="${FQ[b][1]}">${FQ[b][0]}</span>`:''};
-const CAP={tts:null,dict:null,sample:null,perm:null,ready:false};
+const CAP={tts:null,dict:null,sample:null,perm:null,ready:false,heard:false};
+/* 聲音先接上，不用等其他功能 */
+CAP.voice=(async()=>{try{if(window.claude&&window.claude.use)CAP.tts=await window.claude.use('tts')||null}catch(e){}CAP.heard=true})();
 CAP.wait=(async()=>{try{if(window.claude&&window.claude.use){const r=await Promise.all([window.claude.use('tts'),window.claude.use('dictation'),window.claude.use('sample')]);CAP.tts=r[0];CAP.dict=r[1];CAP.sample=r[2];try{CAP.perm=await window.claude.use('permissions')}catch(e){}}}catch(e){}
   CAP.ready=true;
 })();
@@ -24176,6 +24181,13 @@ const Hear={
 /* 全站的聲音。口音記在 S.ui.acc，每種口音選了哪個聲音記在 S.ui.vo。
    三種來源：c＝Claude 的聲音（claude.ai 版）；r＝電腦版錄好的聲音檔，只有課文的句子有；w＝瀏覽器的聲音。
    要唸英文一律用 sayText、sayLine 或 sayIt，不要自己叫 speechSynthesis 或 CAP.tts，口音才會一致。 */
+/* 哪一種聲音剛剛太慢：先休息一下，用別的，不要每一句都重等。c＝Claude，w＝要上網的瀏覽器聲音 */
+const Rest={until:{c:0,w:0},n:{c:0,w:0},on(k){return Date.now()<this.until[k]},
+  add(k,ms){this.n[k]=Math.min(4,this.n[k]+1);this.until[k]=Date.now()+(ms||60000*2**this.n[k])},ok(k){this.n[k]=0;this.until[k]=0}};
+/* 最近唸過的 60 句：用哪個聲音、等了多久、為什麼換。只存在這台裝置，網址後面打 #sound-log 可以看 */
+const SndLog={L:(()=>{try{return JSON.parse(localStorage.getItem('coreimg-snd'))||[]}catch{return []}})(),
+  add(r){if(!this.L.includes(r)){this.L.push(r);this.L=this.L.slice(-60)}try{localStorage.setItem('coreimg-snd',JSON.stringify(this.L))}catch{}},
+  html(){const N={c:'Claude',w:'瀏覽器',r:'錄好的','':'沒有聲音'};return `<div class="wrap"><h1>播放紀錄</h1><p class="muted">最近 60 句，只存在這台裝置。</p><table class="t3" id="sndlog"><tbody>${this.L.slice().reverse().map(r=>`<tr><td>${new Date(r.t).toLocaleTimeString('zh-TW',{hour12:false})}</td><td lang="en">${esc(r.x)}</td><td>${N[r.s]||'還沒出聲'}</td><td>${r.w==null?'':(r.w/1000).toFixed(1)+' 秒'}</td><td>${esc((r.p||[]).join('、'))}</td></tr>`).join('')||'<tr><td>還沒有紀錄。</td></tr>'}</tbody></table></div>`}};
 const Vo=(()=>{
   const ACC=[['us','美式'],['gb','英式'],['xx','其他']];
   /* Claude 官方沒寫口音。這是兩位實際聽過的人寫的，說法一致；Airy 是加拿大口音，和美式很近。沒列到的放「其他」。 */
@@ -24206,7 +24218,9 @@ const Vo=(()=>{
   const now=(a=acc())=>{const L=list(a), id=S.ui.vo&&S.ui.vo[a];return L.find(x=>x.id===id)||L[0]||null};
   /* 瀏覽器要用哪個聲音：自己選的，或同口音裡最好的 */
   const webVoice=()=>{const n=now();return n&&n.src==='w'?n.v:web(acc())[0]||null};
-  const o={ACC,list,acc,now,webVoice,
+  /* 備用：要試的瀏覽器聲音。先試選好的，再試這台電腦裡的（不用上網，馬上就有） */
+  const webs=()=>{if(!hasWebTTS()||dead)return [];const v=webVoice(),l=web(acc()).find(x=>x.localService&&!kid.test(x.name)),L=l&&v&&l!==v&&!v.localService?[v,l]:[v];return Rest.on('w')?L.reverse():L};
+  const o={ACC,list,acc,now,webVoice,webs,
     tag:()=>acc()==='gb'?'en-GB':'en-US',
     accents:()=>ACC.filter(([k])=>k==='us'||list(k).length),
     word:()=>ACC.find(x=>x[0]===acc())[1],
@@ -24224,56 +24238,80 @@ const Vo=(()=>{
   o.paint=b=>{b.querySelector('span').textContent=b.dataset.long?o.label():o.word();b.setAttribute('aria-label','換口音和聲音，現在是'+o.label())};
   return o})();
 
-let clipVoice=null, cutSay=null;
-/* 全部安靜 */
-function hush(){
+let clipVoice=null, cutSay=null, saying=null, claudeOn=0;
+const sndState=x=>{if(x)document.documentElement.dataset.snd=x;else delete document.documentElement.dataset.snd};
+const claudeStop=()=>{if(!claudeOn)return;claudeOn=0;try{Promise.resolve(CAP.tts.stop()).catch(()=>{})}catch{}};
+/* 全部安靜。keep：下一句也是 Claude 唸，讓新的一句自己蓋掉舊的，不要先喊停；先喊停會把新的一句也停掉 */
+function hush(keep){
   if(cutSay){const c=cutSay;cutSay=null;c()}
   if(clipVoice){clipVoice.onended=clipVoice.onerror=null;clipVoice.pause();clipVoice=null}
-  try{speechSynthesis.cancel()}catch{}
-  try{if(CAP.tts)Promise.resolve(CAP.tts.stop()).catch(()=>{})}catch{}}
+  try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch{}
+  if(keep!==true)claudeStop()}
 
 /* 唸一段英文。rate＝倍速，不給就照「慢慢唸」的設定；start(來源)＝真的出聲了；done＝唸完；lost＝唸不出來（不給就當作唸完）。
-   被下一句或 hush 打斷時，done 和 lost 都不會叫。一種來源唸不出來，就換下一種，口音不變。 */
+   被下一句或 hush 打斷時，done 和 lost 都不會叫。
+   一種來源太慢或唸不出來，就換下一種，口音不變。太慢的那一種先休息幾分鐘，後面幾句直接用備用的。 */
+const CLAUDE_MAX=2200, NET_MAX=2000;
 function sayText(text,{rate,start,done,lost}={}){
-  hush();
-  let over=false,begun=false,timer=0,off=null,k=0;
-  const clean=()=>{clearTimeout(timer);try{off&&off()}catch{}off=null}, cut=cutSay=()=>{over=true;clean()};
-  const go=src=>{if(over||begun)return;begun=true;start&&start(src)};
-  const stop=()=>{cut();if(cutSay===cut)cutSay=null};
-  const fin=()=>{if(over)return;if(!begun)go('');stop();done&&done()};
+  /* 還沒出聲又按一次同一句：繼續等，不要重來 */
+  const same=[text,rate,!!S.ui.slow,Vo.acc(),(Vo.now()||{}).id].join('|');
+  if(saying&&saying.same===same){saying.cb={start,done,lost};return}
+  hush(true);
+  const t0=Date.now(), me=saying={same,cb:{start,done,lost}}, r={t:t0,x:text.slice(0,28),s:null,w:null,p:[]}, note=x=>r.p.push(x+' '+((Date.now()-t0)/1000).toFixed(1));
+  let over=false,begun=false,timer=0,off=null,k=0,W=[],again=false;
+  const wait=setTimeout(()=>{if(!over&&!begun)sndState('wait')},250);
+  const clean=()=>{clearTimeout(timer);try{off&&off()}catch{}off=null};
+  const free=()=>{clearTimeout(wait);if(saying===me)saying=null;sndState('')};
+  const cut=cutSay=()=>{if(over)return;over=true;clean();free();if(!begun){note('換句或停止');SndLog.add(r)}};
+  const go=src=>{if(over||begun)return;begun=true;free();r.s=src;r.w=Date.now()-t0;SndLog.add(r);me.cb.start&&me.cb.start(src)};
+  const stop=()=>{over=true;clean();free();if(cutSay===cut)cutSay=null};
+  const fin=()=>{if(over)return;if(!begun)go('');stop();me.cb.done&&me.cb.done()};
   /* 你在 Claude 關掉朗讀：不出聲，也不偷換別的聲音 */
   const quiet=()=>{if(!CAP.noVoice)toast('Claude 的朗讀關掉了。想聽，就在設定換聲音');CAP.noVoice=1;go('');timer=setTimeout(fin,700)};
-  const claude=(next,again)=>{
+  const claude=next=>{
     if(!CAP.tts)return next();if(CAP.noVoice)return quiet();
-    let spoke=false,gone=false;const n=Vo.now(), name=n&&n.src==='c'?n.raw:(Vo.list(Vo.acc()).find(x=>x.src==='c')||{}).raw;
-    const fail=code=>{if(over||gone)return;gone=true;clean();
-      if(/^(viewer_stopped|stopped|busy)$/.test(code))return fin();
+    const spare=W.slice(k).some(x=>x.web), limit=spare?Math.max(700,CLAUDE_MAX-(Date.now()-t0)):6000;
+    let spoke=false,gone=false;const was=!!claudeOn, n=Vo.now(), name=n&&n.src==='c'?n.raw:(Vo.list(Vo.acc()).find(x=>x.src==='c')||{}).raw, id=claudeOn=Date.now()+Math.random();
+    const fail=(code,e)=>{if(over||gone)return;gone=true;clean();note(code+(e&&e.reason?'/'+e.reason:'')+(e&&e.retryAfterMs?'/'+e.retryAfterMs:''));
+      if(code==='viewer_stopped'||code==='busy'||code==='stopped'&&e&&!/^(stopped|replaced)$/.test(e.reason||'stopped'))return fin();
       if(code==='not_granted')return quiet();
-      if(again||/^(no_gesture|rate_limited|unavailable|invalid_argument)$/.test(code))return next();
-      timer=setTimeout(()=>{if(!over)claude(next,true)},350)};
-    try{off=CAP.tts.onState(e=>{if(e.state==='speaking'&&!spoke&&!over&&!gone){spoke=true;clearTimeout(timer);go('c')}})}catch{}
-    timer=setTimeout(()=>{if(spoke||gone)return;fail('slow');try{Promise.resolve(CAP.tts.stop()).catch(()=>{})}catch{}},6000);
-    CAP.tts.speak(text,{language:Vo.tag(),...(name?{voice:name}:{}),rate:Math.min(1.5,Math.max(.7,rate||(S.ui.slow?.8:1)))}).then(()=>{if(gone)return;spoke?fin():fail('silent')},e=>fail(e&&e.code))};
-  const clip=next=>{const a=clipVoice=new Audio('/shadow/voice/'+Ear.clip(text));a.playbackRate=rate||(S.ui.slow?.8:1);let bad=false;
-    const no=()=>{if(over||bad)return;bad=true;if(clipVoice===a)clipVoice=null;next()};
+      if(spoke)return fin();
+      if(code==='slow'||code==='unavailable')Rest.add('c');else if(code==='rate_limited')Rest.add('c',Math.min(6e5,Math.max(4000,e&&e.retryAfterMs||6e4)));
+      if(again||/^(no_gesture|rate_limited|unavailable|invalid_argument)$/.test(code)||code==='slow'&&spare)return next();
+      again=true;timer=setTimeout(()=>{if(!over)claude(next)},250)};
+    /* 上一句還在唸時，一接上就會先收到「正在唸」，那是舊的；看到「準備中」之後才算新的一句 */
+    let fresh=!was;const heard=()=>{if(spoke||over||gone)return;spoke=true;clearTimeout(timer);Rest.ok('c');go('c')};
+    try{const A=CAP.tts.onState(e=>{if(e.state!=='speaking')fresh=true;else if(fresh)heard()}),B=CAP.tts.onLine&&CAP.tts.onLine(heard);off=()=>{A&&A();B&&B()}}catch{}
+    timer=setTimeout(()=>{if(spoke||gone)return;fail('slow');if(claudeOn===id)claudeStop()},limit);
+    CAP.tts.speak(text,{language:Vo.tag(),...(name?{voice:name}:{}),rate:Math.min(1.5,Math.max(.7,rate||(S.ui.slow?.8:1)))}).then(x=>{if(claudeOn===id)claudeOn=0;if(gone)return;if(x&&x.playedMs>0)heard();spoke?fin():fail('silent')},e=>{if(claudeOn===id)claudeOn=0;fail(e&&e.code||'error',e)})};
+  const clip=next=>{claudeStop();const a=clipVoice=new Audio('/shadow/voice/'+Ear.clip(text));a.playbackRate=rate||(S.ui.slow?.8:1);let bad=false;
+    const no=()=>{if(over||bad)return;bad=true;note('錄音檔放不出來');if(clipVoice===a)clipVoice=null;next()};
     a.onplaying=()=>go('r');a.onended=()=>{if(clipVoice===a)clipVoice=null;fin()};a.onerror=no;a.play().catch(e=>{if(e.name!=='AbortError')no()})};
-  const web=next=>{
+  const web=(v,last)=>{const f=(next,twice)=>{
     if(!hasWebTTS())return next();
-    const v=Vo.webVoice(), r=rate||slow(), u=sayText.u=new SpeechSynthesisUtterance(text), t0=Date.now(), est=text.split(/\s+/).length*430/r+3400;let gone=false;
-    u.lang=v?String(v.lang).replace('_','-'):Vo.tag();if(v)u.voice=v;u.rate=r;
-    const no=silent=>{if(over||gone)return;gone=true;clean();try{speechSynthesis.cancel()}catch{}if(silent)Vo.mute();next()};
-    u.onstart=()=>go('w');u.onend=()=>{if(!gone)fin()};u.onerror=e=>{if(gone)return;begun?fin():no(false)};
+    claudeStop();
+    const net=!!v&&!v.localService, rr=rate||slow(), u=sayText.u=new SpeechSynthesisUtterance(text), t1=Date.now(), est=text.split(/\s+/).length*430/rr+3400;let gone=false;
+    u.lang=v?String(v.lang).replace('_','-'):Vo.tag();if(v)u.voice=v;u.rate=rr;
+    const no=why=>{if(over||gone)return;gone=true;clean();note((v?v.name.split(' ')[0]:'瀏覽器')+' '+why);
+      /* 剛停掉上一句就唸，瀏覽器有時會漏掉這一句：馬上再叫一次 */
+      if(why==='漏掉'&&!twice)return f(next,true);
+      try{speechSynthesis.cancel()}catch{}
+      if(why==='太慢'&&net&&!last)Rest.add('w');if(last&&(why==='太慢'||why==='漏掉'))Vo.mute();next()};
+    u.onstart=()=>{if(net)Rest.ok('w');go('w')};u.onend=()=>{if(!gone)fin()};u.onerror=e=>{if(gone)return;begun?fin():no(e.error||'error')};
     /* 有些地方會靜靜地不出聲，也不說原因；也有時候唸完了卻沒通知 */
-    const look=()=>{if(over||gone)return;const t=Date.now()-t0;if(!begun&&(t>4500||!speechSynthesis.speaking&&!speechSynthesis.pending))return no(true);if(t>est+4500||begun&&t>est&&!speechSynthesis.speaking)return fin();timer=setTimeout(look,300)};
-    timer=setTimeout(look,900);
-    try{speechSynthesis.speak(u)}catch{no(false)}};
-  let W=[];
+    const look=()=>{if(over||gone)return;const t=Date.now()-t1;if(!begun&&!speechSynthesis.speaking&&!speechSynthesis.pending)return no('漏掉');if(!begun&&t>(net&&!last?NET_MAX:4500))return no('太慢');if(t>est+4500||begun&&t>est&&!speechSynthesis.speaking)return fin();timer=setTimeout(look,250)};
+    timer=setTimeout(look,500);
+    try{speechSynthesis.speak(u)}catch{no('error')}};f.web=1;return f};
   const next=()=>{if(over)return;clean();const w=W[k++];if(w)return w(next);
-    if(!hasWebTTS()&&!CAP.tts)toast('這個瀏覽器不能唸出聲音');
-    if(lost){stop();lost()}else fin()};
-  const run=()=>{if(over)return;const n=Vo.now(), s=n&&n.src;W=s==='c'?[claude,web]:s==='r'?[...(Ear.clip(text)?[clip]:[]),web]:[web,claude];next()};
+    note('都唸不出來');claudeStop();
+    if(me.cb.lost){r.s='';SndLog.add(r);const f=me.cb.lost;stop();return f()}
+    toast(!hasWebTTS()&&!CAP.tts?'這個瀏覽器不能唸出聲音':'這次唸不出來，請再按一次');fin()};
+  const run=()=>{if(over)return;const n=Vo.now(), s=n&&n.src, V=Vo.webs(), B=V.length?V.map((v,i)=>web(v,i===V.length-1)):hasWebTTS()&&!CAP.tts?[web(null,true)]:[];
+    if(s==='c'&&Rest.on('c')&&B.length){note('Claude 休息中');W=[...B,claude]}
+    else W=s==='c'?[claude,...B]:s==='r'?[...(Ear.clip(text)?[clip]:[]),...B]:[...B,claude];
+    next()};
   /* 剛打開網頁，還不知道有沒有 Claude 的聲音：等一下下 */
-  if(!CAP.ready&&window.claude&&window.claude.use)Promise.race([CAP.wait,new Promise(r=>setTimeout(r,2500))]).then(run);else run()}
+  if(!CAP.heard&&window.claude&&window.claude.use)Promise.race([CAP.voice,new Promise(f=>setTimeout(f,Vo.webs().length?1200:2500))]).then(()=>{if(!CAP.heard)note('還沒接上 Claude');run()});else run()}
 const sayLine=(text,rate,done,start)=>sayText(text,{rate,done,start});
 /* 按鈕按下去唸：唸的時候按鈕會動 */
 function sayIt(text,btn,rate){
@@ -26388,6 +26426,7 @@ function route(){
   else if(r==='ten'){old=false;tenStart();tenDraw()}
   else if(kind==='w-'&&WORLDS.find(w=>w.id===+id)){old=false;v.innerHTML=viewWorld(WORLDS.find(w=>w.id===+id))}
   else if(kind==='d-'&&byId[id]){const l=byId[id];v.innerHTML=viewDeep(l);bindDeep(l)}
+  else if(r==='sound-log'){old=false;v.innerHTML=SndLog.html()}
   else if(r==='tense'){old=false;v.innerHTML=viewTense();bindTense()}
   else if(r==='practice'){old=false;v.innerHTML=viewPractice();bindPractice()}
   else if(r==='shadow'||r.startsWith('shadow-')){old=false;openStudio(v,r.slice(7))}
