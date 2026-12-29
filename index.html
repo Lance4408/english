@@ -1086,7 +1086,7 @@ a.term{text-decoration:none}a.term:hover{color:var(--fg)}
  .tnt{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}.tnh0{display:none}
  .tnr{grid-column:1/-1;flex-direction:row;justify-content:flex-start;align-items:baseline;gap:8px;padding:8px 2px 0}
  .tnc{min-height:80px;padding:8px 4px;border-radius:18px}.tnc>span{font-size:min(.98rem,4.3vw)}
- .tnh{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
+ .tnh{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;box-shadow:8px 0 0 var(--bg),-8px 0 0 var(--bg)}
  .tnb{gap:14px;padding:16px;margin-bottom:22px}.tnb b{font-size:1.18rem}.tnb small{font-size:.92rem}.tnm{grid-template-columns:repeat(3,16px);gap:4px}.tnm i{height:11px}.tnb>svg{width:22px;height:22px}
 }
 @media (max-height:780px) and (min-width:901px){.tnp .whead{margin-bottom:10px}.tnp .whead h1{font-size:2.4rem}.tnp .whead p{margin:0}.tnc{min-height:86px;padding:8px 6px}}
@@ -1097,6 +1097,18 @@ a.term{text-decoration:none}a.term:hover{color:var(--fg)}
 .tnk .cp{min-height:38px;padding:4px 16px;font-size:.98rem;margin-left:4px}
 @media (max-height:780px) and (min-width:901px){.tnp{margin-top:-16px}.tnp .whead{margin-bottom:4px}.tnx{gap:7px 12px;padding-top:8px}.tnx .go{min-height:42px;padding:6px 20px}.tnx .hr{padding:7px 16px 7px 10px}.tnx .hr .e{font-size:1.24rem;line-height:1.25}.tnx .swh{margin:4px 0 -2px}}
 @media (max-width:640px){.tnr{padding-bottom:7px}.tnc.rare{padding-top:15px}.tnf{top:-9px;left:50%;transform:translateX(-50%);font-size:.74rem;padding:0 8px;white-space:nowrap}}
+
+/* 少用的 4 格：平常怎麼說 */
+.tna{display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 5px;max-width:100%;padding:2px 7px;border-radius:12px;background:color-mix(in srgb,var(--c,#2F93FF) 27%,var(--bg));font-size:.84rem;font-weight:800;line-height:1.35}.tna b{color:var(--muted);font-size:.76rem}.tnc .tna b{color:color-mix(in srgb,var(--fg) 82%,var(--bg))}
+.tnc.rare .tni{width:min(100%,96px)}
+.tnk .tna{margin-right:3px}.tnk .tna b{color:var(--fg)}
+.tnc.base{box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--c) 60%,var(--bg))}.tnc.base:after{content:'平常用簡單式';position:absolute;top:-13px;left:50%;transform:translateX(-50%);z-index:3;padding:1px 10px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:.8rem;line-height:1.45;font-weight:800;white-space:nowrap}
+.tntab{grid-column:1/-1}.tntab button{flex:1 1 auto;padding:7px 6px;min-height:44px;white-space:nowrap;color:var(--fg)}
+.tnin{grid-column:1/-1;display:grid;gap:10px;min-width:0}.tnin p{margin:0}.tnin .tny b{color:var(--fg);margin-right:8px}
+.uw{display:inline-block;margin-right:8px;padding:0 8px;border-radius:99px;background:color-mix(in srgb,var(--fg) 13%,transparent);color:var(--fg);font-size:.8em;line-height:1.6}.uw.ok{background:#1F7F42;color:#fff}
+.tnx .hr.sm{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:7px 14px 7px 9px;border-radius:18px}.tnx .hr.sm .e{font-size:1.14rem}.tnx .hr.sm .sp{width:40px;height:40px}.tnx .hr.sm .sp svg{width:20px;height:20px}
+@media (max-height:780px) and (min-width:901px){.tnin{gap:7px}.tntab button{min-height:40px}}
+@media (max-width:640px){.tntab button{padding:7px 2px;font-size:min(.95rem,3.9vw)}.tna{padding:2px 4px;gap:0 3px;font-size:.76rem;letter-spacing:-.01em}.tna b{font-size:.72rem}.tnk .tna{padding:2px 9px}}
 
 /* 間隔複習 */
 .rvs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin:0 0 20px;padding:14px 20px 14px 16px;border-radius:28px;background:linear-gradient(110deg,var(--sg-b),var(--sg-a));color:var(--sg-ink);text-decoration:none;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
@@ -23955,7 +23967,7 @@ function tidy(r,v){
 /* ---------- 時態表：直的是什麼時候，橫的是做得怎樣；點一格看同一碗麵 ---------- */
 const TNC=[{t:'過去',c:'#B56E35',k:'brown',m:'你打來'},{t:'現在',c:'#2F93FF',k:'blue',m:''},{t:'未來',c:'#2FA653',k:'green',m:'一點'}],
  TNR=[{t:'簡單',s:'說一件事'},{t:'進行',s:'正做到一半'},{t:'完成',s:'已經做完'},{t:'完成進行',s:'做了多久'}];
-/* 每一格：課、為什麼常用或少用（w）、平常更常說的（q）、什麼時候才用（u）、學校名稱、前半（時間）、後半（樣子）、例句、中文、少用（r） */
+/* 每一格：課、為什麼常用（w；少用的寫在 tenseway.js）、平常更常說的（q）、什麼時候才用（u）、學校名稱、前半（時間）、後半（樣子）、例句、中文、少用（r） */
 const TN=[[
  {l:'p2-past',w:'以前的事，大多這樣說就夠了。',n:'過去簡單式',a:'',b:'ate',en:'I *ate* lunch at noon.',zh:'我中午吃了午餐。'},
  {l:'p2-present',w:'習慣、喜好、事實，每天都在說。',n:'現在簡單式',a:'',b:'eat',en:'I *eat* lunch at noon every day.',zh:'我每天中午吃午餐。'},
@@ -23963,12 +23975,12 @@ const TN=[[
  {l:'p2-past-prog',w:'說故事時，交代那時在做什麼。',n:'過去進行式',a:'was',b:'eating',en:'I *was eating* lunch when you called.',zh:'你打來的時候，我正在吃午餐。'},
  {l:'p2-progressive',w:'說眼前的事，也說排好的行程。',n:'現在進行式',a:'am',b:'eating',en:'*I’m eating* lunch right now.',zh:'我現在正在吃午餐。'},
  {l:'p2-will-be',w:'先告訴別人，那時候你在忙。',n:'未來進行式',a:'will be',b:'eating',en:'At one tomorrow, *I’ll be eating* lunch.',zh:'明天一點那時候，我正在吃午餐。'}],[
- {l:'p2-past-perfect',w:'要先回到「你打來」，再往更早看。',q:{en:'I *ate* before you called.',zh:'你打來之前，我就吃過了。'},u:'怕先後聽錯，或說明原因時。故事和文章裡很常見。',n:'過去完成式',a:'had',b:'eaten',en:'I *had* already *eaten* lunch when you called.',zh:'你打來的時候，我已經吃過午餐了。',r:1},
+ {l:'p2-past-perfect',q:{en:'I *ate* before you called.',zh:'你打來之前，我就吃過了。'},u:'怕先後聽錯、說明原因時。故事、文章、考試也常見。',n:'過去完成式',a:'had',b:'eaten',en:'I *had* already *eaten* lunch when you called.',zh:'你打來的時候，我已經吃過午餐了。',r:1},
  {l:'p2-perfect',w:'站在現在往回看，現在一直都在。',n:'現在完成式',a:'have',b:'eaten',en:'*I’ve* already *eaten* lunch.',zh:'我已經吃過午餐了。'},
- {l:'p2-will-have',w:'要先跳到「一點」，再往回看。',q:{en:'I’ll *be done* with lunch by one.',zh:'一點以前，我就會吃完午餐。'},u:'講期限，想強調「那時已經好了」。',n:'未來完成式',a:'will have',b:'eaten',en:'*I’ll have eaten* lunch by one.',zh:'一點以前，我就會吃完午餐。',r:1}],[
- {l:'p2-past-perfect-prog',w:'先回到「你打來」，還要算做了多久。',q:{en:'I *started eating* an hour before you called.',zh:'你打來的一小時前，我就開始吃了。'},u:'強調到那時做了多久，或說明那時的原因。',n:'過去完成進行式',a:'had been',b:'eating',en:'I *had been eating* for an hour when you called.',zh:'你打來的時候，我已經吃了一個小時。',r:1},
+ {l:'p2-will-have',q:{en:'I’ll *be done* with lunch by one.',zh:'一點以前，我就會吃完午餐。'},u:'講期限，想強調「那時已經好了」。',n:'未來完成式',a:'will have',b:'eaten',en:'*I’ll have eaten* lunch by one.',zh:'一點以前，我就會吃完午餐。',r:1}],[
+ {l:'p2-past-perfect-prog',q:{en:'I *started eating* an hour before you called.',zh:'你打來的一小時前，我就開始吃了。'},u:'強調到那時做了多久，或說明那時的原因。',n:'過去完成進行式',a:'had been',b:'eating',en:'I *had been eating* for an hour when you called.',zh:'你打來的時候，我已經吃了一個小時。',r:1},
  {l:'p2-perfect-prog',w:'說做了多久、現在為什麼這樣。',n:'現在完成進行式',a:'have been',b:'eating',en:'*I’ve been eating* for an hour.',zh:'我已經吃了一個小時。（還在吃）'},
- {l:'p2-will-have-prog',w:'先跳到「一點」，還要算做了多久。',q:{en:'At one, *it’ll be* an hour since I started eating.',zh:'到一點，我開始吃就滿一小時了。'},u:'算「滿多久」，像是工作滿十年。',n:'未來完成進行式',a:'will have been',b:'eating',en:'By one, *I’ll have been eating* for an hour.',zh:'到一點，我就吃了一個小時。',r:1}]];
+ {l:'p2-will-have-prog',q:{en:'At one, *it’ll be* an hour since I started eating.',zh:'到一點，我開始吃就滿一小時了。'},u:'算「滿多久」，像是工作滿十年。',n:'未來完成進行式',a:'will have been',b:'eating',en:'By one, *I’ll have been eating* for an hour.',zh:'到一點，我就吃了一個小時。',r:1}]];
 const TNALL=TN.flat(), TNK='時態 時態表 十二時態 12 種時態 tense tenses 過去式 現在式 未來式 簡單式 進行式 完成式 過去簡單式 簡單過去式 現在簡單式 簡單現在式 未來簡單式 簡單未來式 '+TNALL.map(x=>x.n).join(' ');
 
 /* 小圖：黑點是現在，旗子是那一刻 */
@@ -24018,26 +24030,35 @@ TN.forEach((R,r)=>R.forEach((d,c)=>{const col=TNC[c],now=[.88,r===0?.55:.72,.16]
   }}}));
 })();
 
-let tnAt=null;
+let tnAt=null, tnTab='two';
 function viewTense(){
   const n=TNALL.filter(x=>S.read[x.l]).length;
   return `<div class="wrap tnp"><div class="whead"><a class="ic" href="#w-4" aria-label="回到什麼時候">${I.back}</a><div style="flex:1"><h1>12 種時態</h1><p>點一格，看動畫。</p></div>${ring(n,12).replace(/var\(--sg-ink\)/g,'var(--fg)')}</div>
   <div class="tnw"><div class="tnt" id="tnt"><span class="tnh0"></span>${TNC.map(c=>`<b class="tnh" style="--c:${c.c}">${c.t}</b>`).join('')}
-   ${TN.map((R,r)=>`<div class="tnr"><b>${TNR[r].t}</b><span>${TNR[r].s}</span></div>${R.map((d,c)=>`<button class="tnc ${d.r?'rare':''}" data-tn="${r}${c}" style="--c:${TNC[c].c}" aria-pressed="false" aria-label="${d.n}：${d.a} ${d.b}，${d.r?'比較少用':'常用'}">${d.r?'<b class="tnf" aria-hidden="true">少用</b>':''}${tnIcon(r,c)}<span lang="en"><i>${d.a}</i> <em class="${r===1||r===3?'g':''}">${d.b}</em></span>${S.read[d.l]?`<u class="tick" aria-hidden="true">${I.ok}</u>`:''}</button>`).join('')}`).join('')}
-   <p class="tnk"><span><i></i><i></i><i></i>填滿顏色：常用 8 種</span><span><i class="rare"></i>虛線框：少用 4 種</span><a class="cp" href="#l-p2-why">為什麼？</a></p></div>
+   ${TN.map((R,r)=>`<div class="tnr"><b>${TNR[r].t}</b><span>${TNR[r].s}</span></div>${R.map((d,c)=>`<button class="tnc ${d.r?'rare':''}" data-tn="${r}${c}" style="--c:${TNC[c].c}" aria-pressed="false" aria-label="${d.n}：${d.a} ${d.b}，${d.r?'比較少用，平常說 '+TNW[''+r+c].s.join(' … '):'常用'}">${d.r?'<b class="tnf" aria-hidden="true">少用</b>':''}${tnIcon(r,c)}<span lang="en"><i>${d.a}</i> <em class="${r===1||r===3?'g':''}">${d.b}</em></span>${d.r?`<small class="tna" aria-hidden="true"><b>平常</b><span lang="en">${TNW[''+r+c].s.join(' + ')}</span></small>`:''}${S.read[d.l]?`<u class="tick" aria-hidden="true">${I.ok}</u>`:''}</button>`).join('')}`).join('')}
+   <p class="tnk"><span><i></i><i></i><i></i>填滿顏色：常用 8 種</span><span><i class="rare"></i>虛線框：少用 4 種</span><span><small class="tna"><b>平常</b></small>改這樣說，都是簡單式</span><a class="cp" href="#l-p2-why">為什麼？</a></p></div>
    <aside class="tnv" id="tnv" aria-live="polite"></aside></div></div>`}
 function bindTense(){
   const t=document.getElementById('tnt'),v=document.getElementById('tnv'),small=matchMedia('(max-width:900px)');
+  const line=(en,zh,id,cls='',tag='')=>`<button class="hr ${cls}" ${id?`id="${id}"`:''}><span class="sp">${I.say}</span><span><span class="e" lang="en">${star(en)}</span><br><span class="z">${tag}${esc(zh)}</span></span></button>`;
   const show=(k,quiet)=>{
     const d=TN[+k[0]][+k[1]],b=t.querySelector(`[data-tn="${k}"]`),y=b.getBoundingClientRect().top;tnAt=k;
-    t.querySelectorAll('.tnc').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    t.querySelectorAll('.tnc').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.classList.toggle('base',!!d.r&&x.dataset.tn===TNW[k].top);x.setAttribute('aria-pressed',on)});
     const old=v.querySelector('.st0');if(old&&old._pl)old._pl.destroy();
     v.style.setProperty('--c',TNC[+k[1]].c);
-    v.innerHTML=`<div class="tint" style="--w:${TNC[+k[1]].c}"><div class="st0" role="button" tabindex="0" aria-label="再看一次"></div></div><div class="tnx"><small>${d.n}</small><a class="go" href="#l-${d.l}">${S.read[d.l]?'再看這一課':'看這一課'}</a><p class="tny"><b>${d.r?'為什麼少用':'為什麼常用'}</b>${esc(d.w)}</p><button class="hr" id="tns"><span class="sp">${I.say}</span><span><span class="e" lang="en">${star(d.en)}</span><br><span class="z">${esc(d.zh)}</span></span></button>${d.q?`<p class="swh">平常更常這樣說</p><button class="hr" id="tnq"><span class="sp">${I.say}</span><span><span class="e" lang="en">${star(d.q.en)}</span><br><span class="z">${esc(d.q.zh)}</span></span></button><p class="tny"><b>什麼時候用它</b>${esc(d.u)}</p>`:''}</div>`;
+    v.innerHTML=`<div class="tint" style="--w:${TNC[+k[1]].c}"><div class="st0" role="button" tabindex="0" aria-label="再看一次"></div></div><div class="tnx"><small>${d.n}</small><a class="go" href="#l-${d.l}">${S.read[d.l]?'再看這一課':'看這一課'}</a>${d.r?`<div class="sgm tntab" role="group" aria-label="想看什麼">${TNTAB.map(([v,t])=>`<button data-tt="${v}">${t}</button>`).join('')}</div><div class="tnin"></div>`:`<p class="tny"><b>為什麼常用</b>${esc(d.w)}</p>${line(d.en,d.zh,'tns')}`}</div>`;
     if(small.matches){t.insertBefore(v,t.querySelectorAll('.tnc')[+k[0]*3+2].nextSibling)}else if(v.parentNode===t)t.parentNode.appendChild(v);
-    const h=v.querySelector('.st0'),pl=h._pl=Stage.mount(h,SC['tn-'+k],{loop:false,label:d.n+'：'+plain(d.en)});live.push(pl);
-    h.onclick=()=>pl.replay();h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pl.replay()}};
-    v.querySelector('#tns').onclick=e=>sayIt(plain(d.en),e.currentTarget);if(d.q)v.querySelector('#tnq').onclick=e=>sayIt(plain(d.q.en),e.currentTarget);
+    const h=v.querySelector('.st0'),play=(sc,label)=>{if(h._pl)h._pl.destroy();const pl=h._pl=Stage.mount(h,sc,{loop:false,label});live.push(pl)};
+    h.onclick=()=>h._pl.replay();h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h._pl.replay()}};
+    v.querySelector('.tnx').onclick=e=>{const x=e.target.closest('.hr'),q=e.target.closest('[data-tt]');if(x)sayIt(x.querySelector('.e').textContent,x);if(q){hush();tab(q.dataset.tt);
+      /* 手機：說明在下面看不到，就往上捲，動畫還留在畫面裡 */
+      if(small.matches){const a=h.getBoundingClientRect().top-58,over=v.querySelector('.tnin').getBoundingClientRect().bottom-(innerHeight-110);if(a>0&&over>0)window.scrollBy({top:Math.min(a,over),behavior:Stage.still()?'auto':'smooth'})}}};
+    const tab=x=>{tnTab=x;v.querySelectorAll('[data-tt]').forEach(y=>{const on=y.dataset.tt===x;y.classList.toggle('on',on);y.setAttribute('aria-pressed',on)});
+      const w=TNW[k],rows=L=>L.map(([a,z])=>`<p class="tny"><b>${esc(a)}</b>${esc(z)}</p>`).join('');
+      v.querySelector('.tnin').innerHTML=x==='two'?`${line(d.q.en,d.q.zh,'tnq','sm','<b class="uw ok">平常說</b>')}${line(d.en,d.zh,'tns','sm','<b class="uw">少用</b>')}<p class="tny"><b>什麼時候用它</b>${esc(d.u)}</p>`
+        :x==='why'?rows(w.why):x==='mem'?rows(w.mem)+w.more.map(([a,z])=>line(a,z,'','sm')).join(''):rows(w.cn)+line(...(w.say==null?[d.q.en,d.q.zh]:w.more[w.say]),'','sm');
+      play(SC['tn-'+k+(x==='two'?'':'-'+x)],d.n+'，'+TNTAB.find(y=>y[0]===x)[1])};
+    if(d.r)tab(tnTab);else play(SC['tn-'+k],d.n+'：'+plain(d.en));
     if(small.matches&&!quiet){window.scrollBy(0,b.getBoundingClientRect().top-y);const q=v.querySelector('.st0').getBoundingClientRect(),bar=214,over=q.bottom-(innerHeight-bar);if(over>0)window.scrollBy({top:Math.min(over,b.getBoundingClientRect().top-12),behavior:Stage.still()?'auto':'smooth'})}};
   t.onclick=e=>{const b=e.target.closest('[data-tn]');if(b)show(b.dataset.tn)};
   t.onkeydown=e=>{const b=e.target.closest('[data-tn]'),m={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];if(!b||!m)return;const r=+b.dataset.tn[0]+m[0],c=+b.dataset.tn[1]+m[1],x=t.querySelector(`[data-tn="${r}${c}"]`);if(x){e.preventDefault();x.focus()}};
@@ -24045,6 +24066,83 @@ function bindTense(){
   show(tnAt||'11',1)}
 /* 從一課的學校名稱點過來：直接停在那一格 */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-tnl]');if(a)TN.forEach((R,r)=>R.forEach((d,c)=>{if(d.l===a.dataset.tnl)tnAt=''+r+c}))});
+
+/* ---------- 少用的 4 格：平常怎麼說、為什麼、怎麼記、對照中文 ----------
+   s 平常的說法（寫在格子裡）；top 平常用的是最上面哪一格；why／mem／cn 各是幾行 [小標, 說明]；
+   more 怎麼記要念的句子；zh／en 是字塊 [字, 顏色, 對到第幾塊中文]；hit 最後要看的那一塊 */
+const TNW={
+'20':{s:['ate','before'],top:'00',
+  why:[['ate ＋ before','before 已經說了誰先誰後，動詞說「以前」就夠了。'],['had eaten','聽的人要先想到「你打來」，再往回跳一次。']],
+  mem:[['先看小字','有 before、after，動詞用簡單的。'],['只有 when','分不出誰先，才請 had 幫忙。']],
+  more:[['I ate *before* you called.','你打來之前，我就吃了。'],['I ate *when* you called.','你打來，我才吃。（意思變了！）'],['I *had eaten when* you called.','你打來的時候，我已經吃過了。']],
+  cn:[['順序','中文先說時間，英文先說誰做了什麼。'],['動詞','中文的「吃」不會變，英文要變成 ate。']],
+  zh:[['你打來','brown'],['之前','purple'],['我','blue'],['就吃過了','orange']],en:[['I','blue',2],['ate','orange',3],['before','purple',1],['you called','brown',0]],hit:1},
+'22':{s:['be done','by'],top:'02',
+  why:[['be done ＋ by','by one 已經說了「最晚一點」，再說「好了」就夠。'],['will have eaten','要先跳到一點，再回頭看吃完了沒。']],
+  mem:[['by','最晚到那時。早一點好也可以。'],['at','就是那個時間，不早也不晚。']],
+  more:[['I’ll be done *by* one.','一點以前，我就會好。'],['I’ll be done *at* one.','我一點會好。'],['*By the time* you get here, I’ll be done.','你到的時候，我就已經好了。']],
+  cn:[['順序','中文先說時間，英文最後才說。'],['動詞','中文說動作「吃完」，英文說那時的樣子：done，好了。']],
+  zh:[['一點','green'],['以前','purple'],['我','blue'],['就會吃完','orange']],en:[['I’ll','blue',2],['be done','orange',3],['by','purple',1],['one','green',0]],hit:1},
+'30':{s:['started','before'],top:'00',
+  why:[['started ＋ before','直接說哪時候開始，做了多久就知道了。'],['had been eating','要先回到「你打來」，再往回數一小時。']],
+  mem:[['before','從「那時」往回數。'],['ago','從「現在」往回數。']],
+  more:[['I started an hour *before* you called.','你打來的一小時前，我就開始了。'],['I started an hour *ago*.','我一小時前開始的。']],
+  cn:[['順序','中文從「你打來」說起，英文從「我開始」說起。'],['小字','中文說「前」，英文要選 before 或 ago。']],
+  zh:[['你打來的','brown'],['一小時前','purple'],['我','blue'],['就開始了','orange']],en:[['I','blue',2],['started','orange',3],['an hour before','purple',1],['you called','brown',0]],hit:2,say:0},
+'32':{s:['it’ll be','since'],top:'02',
+  why:[['it’ll be ＋ since','把「一小時」當主角，一句就說完。'],['will have been eating','四個字疊在一起，說和聽都累。']],
+  mem:[['since','從那時候算起。'],['前面','說到現在用 it’s been，說到以後用 it’ll be。']],
+  more:[['*It’s been* an hour *since* I started.','我開始到現在，一小時了。'],['At one, *it’ll be* an hour *since* I started.','到一點，就滿一小時了。'],['In May, *it’ll be* ten years *since* I started here.','到五月，我來這裡工作就滿十年了。']],
+  cn:[['it','中文直接說「就滿」，英文前面要放一個 it。'],['since','中文說「開始」，英文說「從我開始算起」。']],
+  zh:[['到一點','green'],['我開始','orange'],['就滿','blue'],['一小時','purple']],en:[['At one','green',0],['it’ll be','blue',2],['an hour','purple',3],['since I started','orange',1]],hit:1,say:1}};
+const TNTAB=[['two','兩種說法'],['why','為什麼'],['mem','怎麼記'],['cn','對照中文']];
+
+(function(){
+const S=c=>`url(#s-${c})`, X=u=>46+u*548, tw=(t,z)=>Stage.textW(t,z)+z*1.15;
+/* 一排字塊：left 靠左；太寬就自動縮小 */
+const words=(s,L,p)=>{let z=p.size||28;const g=8,W=()=>L.reduce((a,q)=>a+tw(q[0],z)+g,-g);while(W()>(p.max||600))z--;let x=p.left!=null?p.left:320-W()/2;
+  return L.map(([t,c,at])=>{const w=tw(t,z),a=s.tag(t,{x:x+w/2,y:p.y,size:z,w,c});a.px=x+w/2;x+=w+g;if(at!=null)a.show(at);return a})};
+/* 一條時間線。點在線上，名字在線下 */
+const rail=(s,y,now)=>{s.g('<rect x="46" y="-6" width="548" height="12" rx="6" fill="var(--sg-rail)"/>',{y,z:-3});
+  if(now!=null)s.g('<rect x="-4" y="-15" width="8" height="30" rx="4" fill="var(--sg-ink)"/><text class="sg-t" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="var(--sg-ink)">現在</text>',{x:X(now),y,z:3})};
+const pt=(s,y,u,t,c,at,n)=>s.g(`<circle r="15" fill="${S(c)}"/>${n?`<text class="sg-t" y="7.500" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">${n}</text>`:''}${t?`<text class="sg-t" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="var(--sg-ink)">${t}</text>`:''}`,{x:X(u),y,z:6}).show(at);
+const bar=(s,y,a,b,c,t,d)=>s.g(`<rect data-p="r" y="-8" height="16" rx="8" fill="${S(c)}"/>`,{y,q:0,z:1},{draw(e,_,v){const q=v('q');e.parts.r.setAttribute('x',X(b<a?a+(b-a)*q:a));e.parts.r.setAttribute('width',Math.max(0,Math.abs(X(b)-X(a))*q));e.parts.r.style.opacity=q<.01?0:1}}).to(t,{q:1},d||.8,'io');
+const over=(s,y,u,t,at,c)=>s.tag(t,{x:X(u),y:y-38,size:21,c}).show(at);
+const kid=(s,y,u)=>s.ball({x:X(u),y:y-12,c:'blue',R:18,look:.6,z:20});
+const hop=(s,b,y,a,c,t,col)=>{b.set(t,{look:c<a?-1:1}).to(t,{x:X(c)},.62,'io').to(t,{dy:-34},.31,'soft').to(t+.31,{dy:0},.31,'in');
+  s.arrow({x1:X(a)+(c<a?-9:9),y1:y-22,x2:X(c)+(c<a?17:-17),y2:y-24,bend:c<a?30:-30,w:5,c:col||'ink',z:4}).to(t,{p:1},.6,'io')};
+const step=(b,t,a,c)=>{const n=Math.max(2,Math.round(Math.abs(c-a)*9));b.set(t,{look:1}).to(t,{x:X(c)},n*.24,'lin');for(let i=0;i<n;i++)b.to(t+i*.24,{dy:-9},.12,'soft').to(t+i*.24+.12,{dy:0},.12,'in');return t+n*.24};
+const half=s=>s.g('<rect x="30" y="199" width="580" height="3" rx="1.500" fill="var(--sg-rail)"/>',{z:-9});
+const end=(s,t,y,at,c)=>s.tag(t,{x:612-tw(t,24)/2,y,size:24,c}).show(at);
+
+/* 為什麼：上面是少用的說法，要來回跳；下面是平常的說法 */
+const WHY={
+ '20'(s){let y=150;rail(s,y,.9);words(s,[['had eaten','orange',.2]],{left:28,y:42});let b=kid(s,y,.9);hop(s,b,y,.9,.6,.7);pt(s,y,.6,'你打來','brown',1.3,1);hop(s,b,y,.6,.24,1.7);pt(s,y,.24,'吃完','orange',2.3,2);end(s,'來回跳 2 次',42,2.5);
+  half(s);y=348;rail(s,y,.9);words(s,[['ate','orange',3.4],['before you called','brown',5]],{left:28,y:240});b=kid(s,y,.9);hop(s,b,y,.9,.24,3.6);pt(s,y,.24,'吃','orange',4.2,1);const t=step(b,4.7,.24,.55);pt(s,y,.6,'你打來','brown',t-.2);end(s,'照順序走',240,t+.2,'green');b.set(t,{mood:4})},
+ '22'(s){let y=150;rail(s,y,.08);words(s,[['will have eaten','orange',.2]],{left:28,y:42});let b=kid(s,y,.08);hop(s,b,y,.08,.8,.7);pt(s,y,.8,'一點','green',1.3,1);hop(s,b,y,.8,.52,1.7);pt(s,y,.52,'吃完','orange',2.3,2);end(s,'來回跳 2 次',42,2.5);
+  half(s);y=348;rail(s,y,.08);words(s,[['be done','orange',4.5],['by one','green',3.3]],{left:28,y:240});b=kid(s,y,.08);bar(s,y,.08,.8,'green',3.3,.8);pt(s,y,.8,'最晚一點','green',3.9);hop(s,b,y,.08,.52,4.5);pt(s,y,.52,'好了','orange',5.1,1);end(s,'跳 1 次',240,5.4,'green');b.set(5.2,{mood:4})},
+ '30'(s){let y=150;rail(s,y,.92);words(s,[['had been eating','orange',.2]],{left:28,y:42});let b=kid(s,y,.92);hop(s,b,y,.92,.66,.7);pt(s,y,.66,'你打來','brown',1.3,1);hop(s,b,y,.66,.2,1.7);pt(s,y,.2,'開始','orange',2.3,2);bar(s,y,.2,.66,'orange',2.6,.8);b.to(2.6,{x:X(.6)},.8,'io');end(s,'跳回去再數',42,3.3);
+  half(s);y=348;rail(s,y,.92);words(s,[['started','orange',4.1],['an hour before','purple',5.3]],{left:28,y:240});b=kid(s,y,.92);hop(s,b,y,.92,.2,4.2);pt(s,y,.2,'開始','orange',4.8,1);const t=step(b,5.2,.2,.6);bar(s,y,.2,.66,'purple',5.2,t-5.2);pt(s,y,.66,'你打來','brown',t-.2);end(s,'照順序走',240,t+.2,'green');b.set(t,{mood:4})},
+ '32'(s){['will','have','been','eating'].forEach((t,i)=>s.tag(t,{x:150+(i%2?7:-7),y:160-i*42,size:26,w:120,c:['green','blue','purple','orange'][i],z:50+i}).show(.3+i*.55));
+  const b=s.ball({x:330,y:180,c:'blue',R:38,look:-.8,ly:-.2,hands:true,gy:180,z:5});b.set(1.9,{mood:1}).nod(1.2);end(s,'4 個字',42,2.3);
+  half(s);const k=s.clock({x:90,y:300,R:56,h:12,m:0}).show(3.1);k.to(3.4,{m:60},1.4,'io');words(s,[['it’ll be','blue',3.6],['an hour','purple',4.7]],{left:170,y:300,size:34,max:300});const c=s.ball({x:540,y:372,c:'blue',R:38,look:-.8,hands:true,gy:372,z:5});c.set(4.9,{mood:4}).hop(4.9,{},16,.34);end(s,'一句說完',240,5.1,'green')}};
+/* 怎麼記：小字不一樣，畫面就不一樣 */
+const MEM={
+ '20'(s){let y=150;rail(s,y,.92);words(s,[['ate','orange',.3],['before','purple',.8],['you called','brown',1.6]],{left:28,y:42})[1].pulse(2,1.14);pt(s,y,.26,'吃','orange',.4,1);s.arrow({x1:X(.26)+22,y1:y-24,x2:X(.6)-18,y2:y-24,bend:-26,w:6,c:'purple',z:4}).to(.9,{p:1},.6,'io');pt(s,y,.6,'你打來','brown',1.6,2);end(s,'看得出先後',42,2.2,'green');
+  half(s);y=348;rail(s,y,.92);const W=words(s,[['had eaten','orange',4.6],['when','purple',3],['you called','brown',3.3]],{left:28,y:240});W[1].pulse(3.6,1.14);pt(s,y,.6,'你打來','brown',3.3);s.ring({x:X(.6),y,R:27,c:'purple'}).to(3.5,{o:1},.3);s.tag('誰先？',{x:X(.6),y:y-48,size:22}).show(3.7).hide(4.5);s.arrow({x1:X(.6)-20,y1:y-24,x2:X(.26)+18,y2:y-24,bend:26,w:6,c:'orange',z:4}).to(4.7,{p:1},.6,'io');pt(s,y,.26,'吃完','orange',5.2);end(s,'had 往回指',296,5.4)},
+ '22'(s){let y=150;rail(s,y,.08);words(s,[['done','orange',.3],['by','purple',.7],['one','green',.9]],{left:28,y:42})[1].pulse(1.8,1.2);bar(s,y,.08,.8,'green',.9,.9);pt(s,y,.8,'一點','green',1.7);[.3,.45,.62].forEach((u,i)=>s.check({x:X(u),y:y-2,s:.62,z:30}).show(2+i*.3));end(s,'早一點也可以',42,2.9,'green');
+  half(s);y=348;rail(s,y,.08);words(s,[['done','orange',3.6],['at','purple',4],['one','green',4.2]],{left:28,y:240})[1].pulse(5,1.2);pt(s,y,.8,'一點','green',4.3);s.check({x:X(.8),y:y-34,s:.62,z:30}).show(4.8);s.ring({x:X(.8),y,R:27,c:'purple'}).to(4.8,{o:1},.3);end(s,'就是那時',240,5.2)},
+ '30'(s){let y=150;rail(s,y,.92);words(s,[['an hour','orange',1.5],['before','purple',.9],['you called','brown',.4]],{left:28,y:42})[1].pulse(2.4,1.14);pt(s,y,.64,'你打來','brown',.4);s.arrow({x1:X(.64)-20,y1:y-24,x2:X(.24)+18,y2:y-24,bend:26,w:6,c:'purple',z:4}).to(1.1,{p:1},.8,'io');pt(s,y,.24,'開始','orange',1.8);end(s,'從那時數',42,2.5);
+  half(s);y=348;rail(s,y,.92);words(s,[['an hour','orange',3.9],['ago','purple',4.4]],{left:28,y:240})[1].pulse(5.1,1.14);s.ring({x:X(.92),y,R:25,c:'purple'}).to(3.7,{o:1},.3);s.arrow({x1:X(.92)-14,y1:y-24,x2:X(.52)+18,y2:y-24,bend:26,w:6,c:'purple',z:4}).to(4,{p:1},.8,'io');pt(s,y,.52,'開始','orange',4.7);end(s,'從現在數',240,5.2)},
+ '32'(s){let y=150;rail(s,y,.62);words(s,[['it’s been','blue',1.6],['an hour','purple',1.1],['since','orange',.4]],{left:28,y:42})[2].pulse(2.2,1.14);pt(s,y,.24,'開始','orange',.4);bar(s,y,.24,.62,'purple',.9,.9);end(s,'滿到現在',42,2.3);
+  half(s);y=348;rail(s,y,.42);words(s,[['it’ll be','blue',4.7],['an hour','purple',4.1],['since','orange',3.4]],{left:28,y:240})[2].pulse(5.4,1.14);pt(s,y,.24,'開始','orange',3.4);bar(s,y,.24,.8,'purple',3.9,1);pt(s,y,.8,'一點','green',4.7);end(s,'滿到以後',240,5.4)}};
+/* 對照中文：同一個顏色是同一個意思，照英文的順序一塊一塊搬下來 */
+const CN=k=>s=>{const d=TNW[k],head=(t,y)=>s.g(`<text class="sg-t" text-anchor="middle" font-size="22" font-weight="800" fill="var(--sg-ink)" opacity=".7">${t}</text>`,{x:320,y,z:2});
+  head('中文',48);head('英文',362);const Z=words(s,d.zh,{y:104,size:32}),E=words(s,d.en.map(e=>e.slice(0,2)),{y:300,size:32,max:606});
+  d.en.forEach(([t,c,m],i)=>{const at=.8+i*1.05,z=d.zh[m],g=words(s,[z],{y:104,size:Math.min(32,28)})[0];g.set(0,{x:Z[m].px,o:0});g.set(at,{o:1}).to(at,{x:E[i].px,y:300},.62,'io').set(at+.62,{o:0});Z[m].to(at,{o:.38},.3);E[i].show(at+.56);s.arrow({x1:Z[m].px,y1:136,x2:E[i].px,y2:268,w:5,c:z[1],z:1}).to(at+.05,{p:1},.6,'io')});
+  const T=.8+d.en.length*1.05;Z.forEach(z=>z.to(T,{o:1},.3));E[d.hit].pulse(T+.2,1.16)};
+Object.keys(TNW).forEach(k=>{SC['tn-'+k+'-why']={scene:WHY[k],tail:.6};SC['tn-'+k+'-mem']={scene:MEM[k],tail:.6};SC['tn-'+k+'-cn']={scene:CN(k),tail:.6}});
+})();
 
 /* 共用的「聽」與「錄」：倒數、錄音、本機 AI 比對、聽寫。跟讀、開口說、跟 AI 聊天都用這裡。 */
 const framed=(()=>{try{return self!==top}catch{return true}})();
